@@ -1,0 +1,16 @@
+{
+  "name": "pazaryeri-eticaret",
+  "version": "2.0.0",
+  "description": "Demo e-ticaret sitesi: 5 kategori, 25 ürün, sepet, ödeme + SQLite tabanlı REST API (bağımlılıksız).",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/api.test.js",
+    "db:reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});console.log('data/ klasörü silindi; bir sonraki başlatmada veritabanı yeniden oluşur')\""
+  },
+  "license": "MIT"
+}

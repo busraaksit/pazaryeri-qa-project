@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pazaryeri | Online Alışveriş</title>
+  <meta name="description" content="5 kategoride 25 ürün: elektronik, moda, ev, spor ve kitap." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ÜST BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#/" class="logo" data-testid="logo">🛍️ Pazaryeri</a>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <input type="search" id="search-input" placeholder="Ürün ara… (örn. kulaklık)" aria-label="Ürün ara" data-testid="search-input" />
+        <button type="submit" aria-label="Ara" data-testid="search-button">🔍</button>
+      </form>
+
+      <div class="actions">
+        <button class="icon-btn" id="theme-btn" aria-label="Tema değiştir" data-testid="theme-toggle">🌙</button>
+        <button class="icon-btn" id="fav-btn" aria-label="Favoriler" data-testid="favorites-button">
+          ❤️ <span class="badge" id="fav-count" data-testid="favorites-count">0</span>
+        </button>
+        <button class="icon-btn" id="cart-btn" aria-label="Sepet" data-testid="cart-button">
+          🛒 <span class="badge" id="cart-count" data-testid="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="catbar" aria-label="Kategoriler">
+      <div class="container" id="category-nav"></div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ANA SAYFA -->
+    <section id="view-home" class="view">
+      <div class="container">
+        <div class="hero">
+          <div>
+            <h1>Sezonun en iyi fırsatları</h1>
+            <p>500 TL üzeri alışverişte kargo bedava. <strong>INDIRIM10</strong> koduyla %10 ekstra indirim!</p>
+            <a class="btn btn-light" href="#products" data-testid="hero-cta">Alışverişe başla</a>
+          </div>
+          <div class="hero-emoji" aria-hidden="true">🎁</div>
+        </div>
+
+        <div class="trust">
+          <div>🚚 Ücretsiz kargo (500 TL+)</div>
+          <div>🔒 Güvenli ödeme</div>
+          <div>↩️ 14 gün iade</div>
+          <div>📞 7/24 destek</div>
+        </div>
+
+        <div class="toolbar" id="products">
+          <div class="toolbar-left">
+            <h2 id="list-title">Tüm Ürünler</h2>
+            <span id="result-count" class="muted" data-testid="result-count"></span>
+          </div>
+          <div class="toolbar-right">
+            <label class="field-inline">Sırala
+              <select id="sort-select" data-testid="sort-select">
+                <option value="default">Önerilen</option>
+                <option value="price-asc">Fiyat: Düşükten yükseğe</option>
+                <option value="price-desc">Fiyat: Yüksekten düşüğe</option>
+                <option value="rating">En yüksek puan</option>
+                <option value="discount">En çok indirim</option>
+              </select>
+            </label>
+            <label class="field-inline">Maks. fiyat
+              <input type="range" id="price-range" min="0" max="6500" step="50" value="6500" data-testid="price-range" />
+              <span id="price-label" class="muted">6.500 ₺</span>
+            </label>
+            <label class="check-inline"><input type="checkbox" id="only-favs" data-testid="only-favorites" /> Sadece favoriler</label>
+            <button class="btn btn-ghost" id="reset-filters" data-testid="reset-filters">Filtreleri temizle</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid" data-testid="product-grid"></div>
+        <div id="empty-state" class="empty" hidden data-testid="empty-state">
+          <div class="empty-emoji">🔎</div>
+          <h3>Ürün bulunamadı</h3>
+          <p class="muted">Arama veya filtreleri değiştirmeyi deneyin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖDEME SAYFASI -->
+    <section id="view-checkout" class="view" hidden>
+      <div class="container">
+        <h1 class="page-title">Ödeme</h1>
+        <div class="checkout-layout">
+          <form id="checkout-form" novalidate data-testid="checkout-form">
+            <fieldset>
+              <legend>1. Teslimat bilgileri</legend>
+              <div class="form-grid">
+                <div class="form-row"><label for="f-name">Ad Soyad</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" data-testid="input-name" />
+                  <small class="error" data-error-for="f-name"></small></div>
+                <div class="form-row"><label for="f-email">E-posta</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" data-testid="input-email" />
+                  <small class="error" data-error-for="f-email"></small></div>
+                <div class="form-row"><label for="f-phone">Telefon (05XX XXX XX XX)</label>
+                  <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" data-testid="input-phone" />
+                  <small class="error" data-error-for="f-phone"></small></div>
+                <div class="form-row"><label for="f-city">Şehir</label>
+                  <select id="f-city" name="city" data-testid="input-city"><option value="">Seçiniz</option></select>
+                  <small class="error" data-error-for="f-city"></small></div>
+                <div class="form-row full"><label for="f-address">Adres</label>
+                  <textarea id="f-address" name="address" rows="3" data-testid="input-address"></textarea>
+                  <small class="error" data-error-for="f-address"></small></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Ödeme bilgileri <span class="demo-tag">DEMO</span></legend>
+              <p class="muted small">Gerçek ödeme alınmaz. Test kartı: <code>4242 4242 4242 4242</code>, SKT: gelecekte bir tarih (ör. 12/30), CVV: <code>123</code></p>
+              <div class="form-grid">
+                <div class="form-row full"><label for="f-cardname">Kart üzerindeki isim</label>
+                  <input id="f-cardname" name="cardname" type="text" autocomplete="cc-name" data-testid="input-cardname" />
+                  <small class="error" data-error-for="f-cardname"></small></div>
+                <div class="form-row full"><label for="f-card">Kart numarası</label>
+                  <input id="f-card" name="card" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number" data-testid="input-card" />
+                  <small class="error" data-error-for="f-card"></small></div>
+                <div class="form-row"><label for="f-exp">Son kullanma (AA/YY)</label>
+                  <input id="f-exp" name="exp" type="text" inputmode="numeric" maxlength="5" placeholder="12/30" autocomplete="cc-exp" data-testid="input-exp" />
+                  <small class="error" data-error-for="f-exp"></small></div>
+                <div class="form-row"><label for="f-cvv">CVV</label>
+                  <input id="f-cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc" data-testid="input-cvv" />
+                  <small class="error" data-error-for="f-cvv"></small></div>
+              </div>
+            </fieldset>
+
+            <label class="check-inline terms"><input type="checkbox" id="f-terms" data-testid="input-terms" /> Mesafeli satış sözleşmesini ve KVKK metnini okudum, kabul ediyorum.</label>
+            <small class="error" data-error-for="f-terms"></small>
+
+            <button type="submit" class="btn btn-primary btn-lg" data-testid="place-order">Siparişi tamamla</button>
+          </form>
+
+          <aside class="summary" aria-label="Sipariş özeti">
+            <h3>Sipariş özeti</h3>
+            <div id="checkout-items"></div>
+            <div id="checkout-totals"></div>
+            <a href="#/" class="btn btn-ghost full-btn">← Alışverişe devam et</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SİPARİŞ TAMAMLANDI -->
+    <section id="view-success" class="view" hidden>
+      <div class="container narrow">
+        <div class="success-card" data-testid="order-success">
+          <div class="success-icon">✅</div>
+          <h1>Siparişiniz alındı!</h1>
+          <p class="muted">Teşekkürler <strong id="success-name"></strong>, onay e-postası <strong id="success-email"></strong> adresine gönderildi (demo).</p>
+          <p>Sipariş numarası: <strong id="success-no" data-testid="order-number"></strong></p>
+          <div id="success-items" class="success-items"></div>
+          <div id="success-totals"></div>
+          <a href="#/" class="btn btn-primary" data-testid="back-home">Alışverişe devam et</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>🛍️ Pazaryeri</strong><p class="muted small">Demo e-ticaret projesi. Tüm ürünler ve ödemeler kurgusaldır.</p>
+        <p class="muted small" id="api-status" data-testid="api-status">Mod: statik (backend bağlı değil)</p></div>
+      <div><strong>Kurumsal</strong><p class="small">Hakkımızda · İletişim · Kariyer</p></div>
+      <div><strong>Yardım</strong><p class="small">Sık sorulanlar · İade & değişim · Kargo takibi</p></div>
+    </div>
+  </footer>
+
+  <!-- SEPET ÇEKMECESİ -->
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cart-drawer" class="drawer" aria-hidden="true" aria-label="Sepet" data-testid="cart-drawer">
+    <div class="drawer-head">
+      <h3>Sepetim</h3>
+      <button class="icon-btn" id="cart-close" aria-label="Sepeti kapat" data-testid="cart-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-foot" id="cart-foot">
+      <form id="coupon-form" class="coupon" autocomplete="off">
+        <input id="coupon-input" type="text" placeholder="Kupon kodu (INDIRIM10)" aria-label="Kupon kodu" data-testid="coupon-input" />
+        <button type="submit" class="btn btn-ghost" data-testid="coupon-apply">Uygula</button>
+      </form>
+      <small id="coupon-msg" class="small" data-testid="coupon-message"></small>
+      <div id="cart-totals"></div>
+      <button class="btn btn-primary full-btn" id="go-checkout" data-testid="go-checkout">Ödemeye geç</button>
+      <button class="btn btn-ghost full-btn" id="clear-cart" data-testid="clear-cart">Sepeti boşalt</button>
+    </div>
+  </aside>
+
+  <!-- ÜRÜN DETAY -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" data-testid="product-modal">
+      <button class="icon-btn modal-close" id="modal-close" aria-label="Kapat" data-testid="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

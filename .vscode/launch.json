@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sunucuyla başlat (npm start)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.js",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "API testlerini çalıştır",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning", "--test"],
+      "args": ["tests/api.test.js"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Siteyi aç (Chrome) - backend ayrı çalışıyorsa",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html"
+    },
+    {
+      "name": "Siteyi aç (Edge) - backend ayrı çalışıyorsa",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html"
+    }
+  ]
+}

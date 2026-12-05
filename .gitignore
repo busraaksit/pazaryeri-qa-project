@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+# SQLite veritabanı ve JWT gizli anahtarı (asla commit edilmez)
+data/

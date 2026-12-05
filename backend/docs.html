@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pazaryeri API Belgeleri</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --text:#1f2430; --muted:#6b7280; --border:#e5e7eb; --primary:#4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1220; --card:#181c2f; --text:#eceef7; --muted:#9aa3b8; --border:#2a3050; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--border); padding:12px 16px; z-index:5; }
+  header .row { max-width:960px; margin:0 auto; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; }
+  header input { flex:1; min-width:220px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:inherit; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  h2 { margin:28px 0 8px; }
+  .intro { color:var(--muted); white-space:pre-line; }
+  details { background:var(--card); border:1px solid var(--border); border-radius:10px; margin:8px 0; }
+  summary { cursor:pointer; padding:10px 12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .m { font-weight:700; font-size:.75rem; padding:2px 8px; border-radius:6px; color:#fff; min-width:62px; text-align:center; }
+  .GET{background:#0ea5e9}.POST{background:#16a34a}.PATCH{background:#d97706}.PUT{background:#7c3aed}.DELETE{background:#dc2626}
+  code { background:var(--bg); padding:1px 6px; border-radius:6px; }
+  .lock { font-size:.75rem; color:var(--muted); }
+  .body { padding:0 12px 12px; }
+  label { display:block; font-size:.8rem; color:var(--muted); margin-top:8px; }
+  .body input, textarea { width:100%; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:inherit; font-family:ui-monospace, Consolas, monospace; font-size:.85rem; }
+  textarea { min-height:120px; }
+  button { margin-top:10px; padding:8px 16px; border:0; border-radius:8px; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; }
+  pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; overflow:auto; max-height:360px; font-size:.82rem; }
+  .st { font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>🛍️ Pazaryeri API</h1>
+    <input id="token" placeholder="Bearer jeton (giriş yapınca otomatik dolar)" aria-label="Jeton" />
+    <a href="/api/openapi.json">openapi.json</a>
+  </div>
+</header>
+<main>
+  <p class="intro" id="intro"></p>
+  <div id="ops"></div>
+</main>
+<script>
+(async () => {
+  const spec = await (await fetch("/api/openapi.json")).json();
+  const ops = document.getElementById("ops");
+  const tokenEl = document.getElementById("token");
+  document.getElementById("intro").textContent = spec.info.description;
+  try { tokenEl.value = sessionStorage.getItem("tok") || ""; } catch (e) {}
+  tokenEl.addEventListener("input", () => { try { sessionStorage.setItem("tok", tokenEl.value); } catch (e) {} });
+
+  function el(tag, props, ...kids) {
+    const n = Object.assign(document.createElement(tag), props || {});
+    kids.forEach((k) => n.append(k));
+    return n;
+  }
+
+  function card(path, method, op) {
+    const M = method.toUpperCase();
+    const params = op.parameters || [];
+    const inputs = {};
+    const secured = op.security && op.security.some((s) => Object.keys(s).length);
+    const d = el("details");
+    d.append(el("summary", {}, el("span", { className: "m " + M, textContent: M }), el("code", { textContent: path }), el("span", { textContent: op.summary }), secured ? el("span", { className: "lock", textContent: "🔒 jeton" }) : ""));
+    const body = el("div", { className: "body" });
+    if (op.description) body.append(el("p", { textContent: op.description }));
+    params.forEach((p) => {
+      const input = el("input", { placeholder: (p.schema && p.schema.enum ? p.schema.enum.join(" | ") : p.description) || "" });
+      inputs[p.name] = { p, input };
+      body.append(el("label", { textContent: p.name + " (" + p.in + (p.required ? ", zorunlu" : "") + ")" }), input);
+    });
+    let area = null;
+    if (op.requestBody) {
+      const ex = op.requestBody.content["application/json"].example;
+      area = el("textarea", { value: ex ? JSON.stringify(ex, null, 2) : "{}" });
+      body.append(el("label", { textContent: "İstek gövdesi (JSON)" }), area);
+    }
+    const out = el("pre", { hidden: true });
+    const btn = el("button", { textContent: "Gönder", type: "button" });
+    btn.addEventListener("click", async () => {
+      let url = path, qs = new URLSearchParams();
+      for (const { p, input } of Object.values(inputs)) {
+        if (!input.value) continue;
+        if (p.in === "path") url = url.replace("{" + p.name + "}", encodeURIComponent(input.value));
+        else qs.set(p.name, input.value);
+      }
+      if ([...qs].length) url += "?" + qs;
+      const headers = {};
+      if (area) headers["Content-Type"] = "application/json";
+      if (tokenEl.value.trim()) headers.Authorization = "Bearer " + tokenEl.value.trim();
+      out.hidden = false; out.textContent = "…";
+      try {
+        const r = await fetch(url, { method: M, headers, body: area ? area.value : undefined });
+        const text = await r.text();
+        let pretty = text;
+        try { const j = JSON.parse(text); pretty = JSON.stringify(j, null, 2); if (j && j.token) tokenEl.value = j.token; tokenEl.dispatchEvent(new Event("input")); } catch (e) {}
+        out.textContent = r.status + " " + r.statusText + "\n\n" + pretty;
+      } catch (e) { out.textContent = "İstek başarısız: " + e.message; }
+    });
+    body.append(btn, out);
+    d.append(body);
+    return d;
+  }
+
+  const byTag = {};
+  Object.entries(spec.paths).forEach(([p, methods]) => Object.entries(methods).forEach(([m, op]) => { (byTag[(op.tags || ["Diğer"])[0]] = byTag[(op.tags || ["Diğer"])[0]] || []).push([p, m, op]); }));
+  Object.entries(byTag).forEach(([tag, list]) => { ops.append(el("h2", { textContent: tag })); list.forEach(([p, m, op]) => ops.append(card(p, m, op))); });
+})();
+</script>
+</body>
+</html>
