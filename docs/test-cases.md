@@ -258,31 +258,179 @@
 
 | Test Case ID | Actual Result | Status |
 |---|---|---|
-| TC-001 | Pending | NOT RUN |
-| TC-002 | Pending | NOT RUN |
-| TC-003 | Pending | NOT RUN |
-| TC-004 | Pending | NOT RUN |
-| TC-005 | Pending | NOT RUN |
-| TC-006 | Pending | NOT RUN |
-| TC-007 | Pending | NOT RUN |
-| TC-008 | Pending | NOT RUN |
-| TC-009 | Pending | NOT RUN |
-| TC-010 | Pending | NOT RUN |
-| TC-011 | Pending | NOT RUN |
-| TC-012 | Pending | NOT RUN |
-| TC-013 | Pending | NOT RUN |
-| TC-014 | Pending | NOT RUN |
-| TC-015 | Pending | NOT RUN |
-| TC-016 | Pending | NOT RUN |
-| TC-017 | Pending | NOT RUN |
-| TC-018 | Pending | NOT RUN |
-| TC-019 | Pending | NOT RUN |
-| TC-020 | Pending | NOT RUN |
-| TC-021 | Pending | NOT RUN |
-| TC-022 | Pending | NOT RUN |
-| TC-023 | Pending | NOT RUN |
-| TC-024 | Pending | NOT RUN |
-| TC-025 | Pending | NOT RUN |
-| TC-026 | Pending | NOT RUN |
-| TC-027 | Pending | NOT RUN |
-| TC-028 | Pending | NOT RUN |
+## Test Execution Records
+
+### TC-004 – Verify Price Sorting (Ascending)
+
+- **Test Result:** PASS
+- **Actual Result:** Products were sorted correctly from the lowest price to the highest price after selecting the ascending price sorting option.
+- **Notes:** Price sorting worked as expected.
+- **Execution Status:** PASS
+
+### TC-005 – Verify Rating Sorting
+
+- **Test Result:** PASS
+- **Actual Result:** Products were sorted according to their ratings after selecting the rating sorting option.
+- **Notes:** Rating-based sorting worked as expected.
+- **Execution Status:** PASS
+
+### TC-006 – Verify Product Search with Existing Keyword
+
+- **Test Result:** PASS
+- **Actual Result:** Relevant products matching the entered search keyword were displayed correctly.
+- **Notes:** Product search returned the expected results.
+- **Execution Status:** PASS
+
+### TC-007 – Verify Product Search with Non-Existing Keyword
+
+- **Test Result:** PASS
+- **Actual Result:** No products were displayed for a keyword that did not match any product. The appropriate no-results message was shown.
+- **Notes:** The application handled searches with no matching products correctly.
+- **Execution Status:** PASS
+
+### TC-008 – Verify Search with Turkish Characters
+
+- **Test Result:** PASS
+- **Actual Result:** Product search handled Turkish characters correctly, including uppercase and lowercase Turkish characters.
+- **Notes:** Turkish character search worked as expected.
+- **Execution Status:** PASS
+
+### TC-009 – Verify Adding Product to Favorites
+
+- **Test Result:** PASS
+- **Actual Result:** The selected product was successfully added to the favorites list.
+- **Notes:** Adding products to favorites worked as expected.
+- **Execution Status:** PASS
+
+### TC-010 – Verify Removing Product from Favorites
+
+- **Test Result:** PASS
+- **Actual Result:** The selected product was successfully removed from the favorites list.
+- **Notes:** Removing products from favorites worked as expected.
+- **Execution Status:** PASS
+
+### TC-011 – Verify Adding Product to Cart
+
+- **Test Result:** PASS
+- **Actual Result:** The selected product was successfully added to the shopping cart. The cart information was updated correctly.
+- **Notes:** Add-to-cart functionality worked as expected.
+- **Execution Status:** PASS
+
+### TC-012 – Verify Increasing Product Quantity
+
+- **Test Result:** PASS
+- **Actual Result:** Product quantity increased correctly after using the quantity increase control. Cart totals were updated accordingly.
+- **Notes:** Quantity increase functionality worked as expected.
+- **Execution Status:** PASS
+
+### TC-013 – Verify Removing Product from Cart
+
+- **Test Result:** PASS
+- **Actual Result:** The selected product was successfully removed from the shopping cart. Cart information was updated correctly.
+- **Notes:** Product removal from the cart worked as expected.
+- **Execution Status:** PASS
+
+### TC-014 – Verify Stock Limit
+
+- **Test Result:** PASS
+- **Actual Result:** The application prevented the user from selecting a product quantity exceeding the available stock.
+- **Notes:** Stock limit validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-015 – Verify Clearing Shopping Cart
+
+- **Test Result:** PASS
+- **Actual Result:** All products were successfully removed from the shopping cart after using the clear-cart option.
+- **Notes:** The shopping cart was cleared correctly.
+- **Execution Status:** PASS
+
+### TC-016 – Verify INDIRIM10 Coupon
+
+- **Test Result:** PASS
+- **Actual Result:** The INDIRIM10 coupon was accepted and the 10% discount was applied correctly to the eligible cart subtotal.
+- **Notes:** Percentage-based coupon functionality worked as expected.
+- **Execution Status:** PASS
+
+### TC-017 – Verify HOSGELDIN Coupon
+
+- **Test Result:** PASS
+- **Actual Result:** The HOSGELDIN coupon applied a 50 TL discount when the cart subtotal met the minimum requirement of 300 TL.
+- **Notes:** Fixed-amount coupon and minimum cart requirement worked as expected.
+- **Execution Status:** PASS
+
+### TC-018 – Verify Invalid Coupon
+
+- **Test Result:** PASS
+- **Actual Result:** The application rejected an invalid coupon code and displayed an appropriate warning message.
+- **Notes:** Invalid coupon validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-019 – Verify Free Shipping Boundary
+
+- **Test Result:** PASS
+- **Actual Result:** Shipping was calculated correctly according to the cart subtotal after discount. A 49.90 TL shipping fee was applied below 500 TL, while free shipping was applied at or above 500 TL.
+- **Notes:** Free shipping threshold and shipping fee calculation worked as expected.
+- **Execution Status:** PASS
+
+### TC-020 – Verify Checkout Required Field Validation
+
+- **Test Result:** PASS
+- **Actual Result:** The application prevented checkout submission when required customer information was missing and displayed appropriate validation messages.
+- **Notes:** Required field validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-021 – Verify Invalid Email Validation
+
+- **Test Result:** PASS
+- **Actual Result:** Invalid email formats were rejected by the checkout form and appropriate validation feedback was displayed.
+- **Notes:** Email validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-022 – Verify Phone Number Validation
+
+- **Test Result:** PASS
+- **Actual Result:** Phone number validation correctly checked the required Turkish mobile phone number format.
+- **Notes:** Phone number validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-023 – Verify Address Minimum Length Validation
+
+- **Test Result:** PASS
+- **Actual Result:** The application rejected addresses containing fewer than 10 characters and accepted valid addresses meeting the minimum length requirement.
+- **Notes:** Address length validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-024 – Verify Credit Card Number Validation
+
+- **Test Result:** PASS
+- **Actual Result:** Credit card number validation correctly checked the 16-digit requirement and Luhn algorithm.
+- **Notes:** Credit card number validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-025 – Verify Card Expiration Date Validation
+
+- **Test Result:** PASS
+- **Actual Result:** The application validated the expiration date format and rejected expired card dates.
+- **Notes:** Card expiration date validation worked as expected.
+- **Execution Status:** PASS
+
+### TC-026 – Verify Successful Order Placement
+
+- **Test Result:** PASS
+- **Actual Result:** The order was successfully completed after valid customer and payment information was submitted. The order confirmation page was displayed.
+- **Notes:** The checkout and order placement process worked as expected.
+- **Execution Status:** PASS
+
+### TC-027 – Verify Checkout with Empty Cart
+
+- **Test Result:** PASS
+- **Actual Result:** The application prevented checkout access when the shopping cart was empty and redirected the user appropriately.
+- **Notes:** Empty cart checkout prevention worked as expected.
+- **Execution Status:** PASS
+
+### TC-028 – Verify Cart Reset After Successful Order
+
+- **Test Result:** PASS
+- **Actual Result:** The shopping cart was cleared successfully after the order was completed. The applied coupon was also reset.
+- **Notes:** Cart and coupon reset functionality worked as expected after successful order placement.
+- **Execution Status:** PASS
